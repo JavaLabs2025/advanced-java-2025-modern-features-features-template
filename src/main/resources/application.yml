@@ -1,0 +1,34 @@
+
+spring:
+  application:
+    name: project-management-system
+
+  # Профиль для тестовых данных
+  profiles:
+    active: dev
+
+# Настройки инициализации данных
+project-management:
+  data:
+    initialization:
+      enabled: true
+      users-count: 10
+      projects-count: 4
+      tickets-per-project: 10
+      bugs-per-project: 5
+
+# Логирование
+logging:
+  level:
+    com.projectmanagement: INFO
+    com.projectmanagement.config.DataInitializer: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Настройки для preview фич Java 21
+jdk:
+  incubator:
+    vector: true
+  preview: true
+server:
+  port: 8080
