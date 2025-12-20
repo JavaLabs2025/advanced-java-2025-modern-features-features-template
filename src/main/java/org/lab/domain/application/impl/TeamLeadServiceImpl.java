@@ -9,10 +9,8 @@ import java.util.concurrent.StructuredTaskScope.Subtask;
 import java.util.stream.Stream;
 import org.lab.domain.application.QualityGateService;
 import org.lab.domain.application.TeamLeadService;
-import org.lab.domain.model.enums.Role;
 import org.lab.domain.model.enums.TicketStatus;
 import org.lab.domain.model.user.User;
-import org.lab.domain.model.workitems.BugReport;
 import org.lab.domain.model.workitems.Milestone;
 import org.lab.domain.model.workitems.Project;
 import org.lab.domain.model.workitems.Ticket;
@@ -27,17 +25,20 @@ public class TeamLeadServiceImpl implements TeamLeadService {
     private final MilestoneRepositoryPort milestoneRepo;
     private final WorkItemRepositoryPort workItemRepo;
     private final QualityGateService qualityGateService;
+    private final FindingUtilsService findingUtilsService;
 
     public TeamLeadServiceImpl(
             ProjectRepositoryPort projectRepo,
             MilestoneRepositoryPort milestoneRepo,
             WorkItemRepositoryPort workItemRepo,
-            QualityGateService qualityGateService
+            QualityGateService qualityGateService,
+            FindingUtilsService findingUtilsService
     ) {
         this.projectRepo = projectRepo;
         this.milestoneRepo = milestoneRepo;
         this.workItemRepo = workItemRepo;
         this.qualityGateService = qualityGateService;
+        this.findingUtilsService = findingUtilsService;
     }
 
     @Override
@@ -91,11 +92,11 @@ public class TeamLeadServiceImpl implements TeamLeadService {
 
     @Override
     public Ticket assignTicket(User lead, String ticketId, User developer) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         Project project = getProjectIfTeamLead(lead, ticket.projectId());
 
         boolean canBeAssigned = project.getMember(developer)
-                .map(m -> Role.DEVELOPER == m.role() || m.isTeamLead())
+                .map(m -> m.isDeveloper() || m.isTeamLead())
                 .orElse(false);
 
         if (!canBeAssigned) {
@@ -122,7 +123,7 @@ public class TeamLeadServiceImpl implements TeamLeadService {
 
     @Override
     public Ticket verifyTicket(User lead, String ticketId, boolean approved) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         getProjectIfTeamLead(lead, ticket.projectId());
 
         if (approved && ticket.status() == TicketStatus.DONE) {
@@ -154,7 +155,7 @@ public class TeamLeadServiceImpl implements TeamLeadService {
 
     @Override
     public Ticket startProgress(User lead, String ticketId) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         getProjectIfTeamLead(lead, ticket.projectId());
 
         if (!ticket.assignees().contains(lead)) {
@@ -182,7 +183,7 @@ public class TeamLeadServiceImpl implements TeamLeadService {
 
     @Override
     public Ticket resolveTicket(User lead, String ticketId) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         getProjectIfTeamLead(lead, ticket.projectId());
 
         if (!ticket.assignees().contains(lead)) {
@@ -222,15 +223,5 @@ public class TeamLeadServiceImpl implements TeamLeadService {
         }
 
         return project;
-    }
-
-    private Ticket findTicket(String ticketId) {
-        return workItemRepo.findById(ticketId)
-                .map(w -> switch (w) {
-                    case Ticket t -> t;
-                    case BugReport _ ->
-                            throw new IllegalArgumentException("ID " + ticketId + " refers to a Bug, not a Ticket");
-                })
-                .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + ticketId));
     }
 }

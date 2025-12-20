@@ -30,17 +30,20 @@ public class ManagerServiceImpl implements ManagerService {
     private final MilestoneRepositoryPort milestoneRepo;
     private final WorkItemRepositoryPort workItemRepo;
     private final QualityGateService qualityGateService;
+    private final FindingUtilsService findingUtilsService;
 
     public ManagerServiceImpl(
             ProjectRepositoryPort projectRepo,
             MilestoneRepositoryPort milestoneRepo,
             WorkItemRepositoryPort workItemRepo,
-            QualityGateService qualityGateService
+            QualityGateService qualityGateService,
+            FindingUtilsService findingUtilsService
     ) {
         this.projectRepo = projectRepo;
         this.milestoneRepo = milestoneRepo;
         this.workItemRepo = workItemRepo;
         this.qualityGateService = qualityGateService;
+        this.findingUtilsService = findingUtilsService;
     }
 
     @Override
@@ -198,11 +201,11 @@ public class ManagerServiceImpl implements ManagerService {
 
     @Override
     public Ticket assignTicket(User manager, String ticketId, User developer) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         Project project = getProjectIfManager(manager, ticket.projectId());
 
         boolean isDev = project.getMember(developer)
-                .map(m -> Role.DEVELOPER == m.role())
+                .map(ProjectMember::isDeveloper)
                 .orElse(false);
 
         if (!isDev) {
@@ -229,7 +232,7 @@ public class ManagerServiceImpl implements ManagerService {
 
     @Override
     public Ticket verifyTicket(User manager, String ticketId, boolean approved) {
-        Ticket ticket = findTicket(ticketId);
+        Ticket ticket = findingUtilsService.findTicket(ticketId);
         getProjectIfManager(manager, ticket.projectId());
 
         if (approved && ticket.status() == TicketStatus.DONE) {
@@ -268,15 +271,5 @@ public class ManagerServiceImpl implements ManagerService {
                 .orElseThrow(() -> new SecurityException("User " + user.name() + " is not a Manager of this project"));
 
         return project;
-    }
-
-    private Ticket findTicket(String ticketId) {
-        return workItemRepo.findById(ticketId)
-                .map(w -> switch (w) {
-                    case Ticket t -> t;
-                    case BugReport _ ->
-                            throw new IllegalArgumentException("ID " + ticketId + " refers to a Bug, not a Ticket");
-                })
-                .orElseThrow(() -> new IllegalArgumentException("Ticket not found: " + ticketId));
     }
 }
