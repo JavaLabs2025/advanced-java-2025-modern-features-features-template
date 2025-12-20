@@ -2,6 +2,7 @@ package org.lab.infrastructure.adapter;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import org.lab.domain.model.enums.BugStatus;
 import org.lab.domain.model.user.User;
@@ -17,6 +18,11 @@ public class InMemoryWorkItemRepositoryAdapter implements WorkItemRepositoryPort
     public WorkItem save(WorkItem item) {
         storage.put(item.id(), item);
         return item;
+    }
+
+    @Override
+    public Optional<WorkItem> findById(String id) {
+        return Optional.ofNullable(storage.get(id));
     }
 
     @Override

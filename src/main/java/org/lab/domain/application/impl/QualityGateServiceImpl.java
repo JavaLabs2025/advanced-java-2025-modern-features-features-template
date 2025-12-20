@@ -9,7 +9,7 @@ import org.lab.domain.application.QualityGateService;
 public class QualityGateServiceImpl implements QualityGateService {
 
     @Override
-    public ComplianceResult checkTicketClosed(String ticketId) {
+    public ComplianceResult checkTicketReadyToClose(String ticketId) {
 
         try (var scope = StructuredTaskScope.open(
                 StructuredTaskScope.Joiner.allSuccessfulOrThrow(),

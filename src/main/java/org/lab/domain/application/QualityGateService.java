@@ -5,5 +5,5 @@ public interface QualityGateService {
     record ComplianceResult(boolean passed, String message) {
     }
 
-    ComplianceResult checkTicketClosed(String ticketId);
+    ComplianceResult checkTicketReadyToClose(String ticketId);
 }

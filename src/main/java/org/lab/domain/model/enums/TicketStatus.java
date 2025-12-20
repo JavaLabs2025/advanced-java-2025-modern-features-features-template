@@ -5,5 +5,6 @@ public enum TicketStatus {
     ACCEPTED,
     IN_PROGRESS,
     DONE,
+    CLOSED, // checked by manager
     ;
 }
