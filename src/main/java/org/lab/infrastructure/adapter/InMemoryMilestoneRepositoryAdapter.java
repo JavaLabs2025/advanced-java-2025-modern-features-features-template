@@ -23,6 +23,8 @@ public class InMemoryMilestoneRepositoryAdapter implements MilestoneRepositoryPo
 
     @Override
     public List<Milestone> findAllByProjectId(String projectId) {
-        return List.of();
+        return storage.values().stream()
+                .filter(m -> m.projectId().equals(projectId))
+                .toList();
     }
 }
