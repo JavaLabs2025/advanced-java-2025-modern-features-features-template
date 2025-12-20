@@ -4,7 +4,7 @@ import java.util.List;
 import org.lab.domain.model.enums.TicketStatus;
 import org.lab.domain.model.user.User;
 
-record Ticket(
+public record Ticket(
         String id,
         String projectId,
         String milestoneId,

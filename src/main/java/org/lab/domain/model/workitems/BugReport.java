@@ -3,7 +3,7 @@ package org.lab.domain.model.workitems;
 import org.lab.domain.model.enums.BugStatus;
 import org.lab.domain.model.user.User;
 
-record BugReport(
+public record BugReport(
         String id,
         String projectId,
         String title,
