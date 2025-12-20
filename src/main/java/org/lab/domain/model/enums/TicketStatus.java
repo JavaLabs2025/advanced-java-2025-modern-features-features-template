@@ -1,7 +1,7 @@
 package org.lab.domain.model.enums;
 
 public enum TicketStatus {
-    OPEN,
+    NEW,
     ACCEPTED,
     IN_PROGRESS,
     DONE,

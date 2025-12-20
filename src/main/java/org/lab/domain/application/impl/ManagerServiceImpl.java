@@ -31,7 +31,12 @@ public class ManagerServiceImpl implements ManagerService {
     private final WorkItemRepositoryPort workItemRepo;
     private final QualityGateService qualityGateService;
 
-    public ManagerServiceImpl(ProjectRepositoryPort projectRepo, MilestoneRepositoryPort milestoneRepo, WorkItemRepositoryPort workItemRepo, QualityGateService qualityGateService) {
+    public ManagerServiceImpl(
+            ProjectRepositoryPort projectRepo,
+            MilestoneRepositoryPort milestoneRepo,
+            WorkItemRepositoryPort workItemRepo,
+            QualityGateService qualityGateService
+    ) {
         this.projectRepo = projectRepo;
         this.milestoneRepo = milestoneRepo;
         this.workItemRepo = workItemRepo;
@@ -236,7 +241,7 @@ public class ManagerServiceImpl implements ManagerService {
 
         TicketStatus nextStatus = switch (ticket.status()) {
             case DONE -> approved ? TicketStatus.DONE : TicketStatus.IN_PROGRESS;
-            case OPEN, ACCEPTED, IN_PROGRESS ->
+            case NEW, ACCEPTED, IN_PROGRESS ->
                     throw new IllegalStateException("Ticket is not in DONE state, cannot verify.");
             case CLOSED -> throw new IllegalStateException("Ticket is already CLOSED.");
         };

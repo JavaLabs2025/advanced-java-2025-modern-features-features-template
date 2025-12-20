@@ -15,6 +15,6 @@ public record Ticket(
 ) implements WorkItem {
 
     public static Ticket newTicket(String id, String projectId, String milestoneId, String title) {
-        return new Ticket(id, projectId, milestoneId, title, "", TicketStatus.OPEN, List.of());
+        return new Ticket(id, projectId, milestoneId, title, "", TicketStatus.NEW, List.of());
     }
 }
