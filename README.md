@@ -1,7 +1,8 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/TvkQWWs6)
 # Features of modern Java
 
 # Цели и задачи л/р:
-На основе индивидуального задания произвести разработку бизнес-логики бэкэнда entriprise-системы.
+На основе индивидуального задания произвести разработку бизнес-логики бэкэнда enterprise-системы.
 
 В ходе реализации необходимо использовать возможности современных версий языка Java:
 * Pattern matching для switch
