@@ -22,7 +22,17 @@ import org.lab.infrastructure.adapter.InMemoryWorkItemRepositoryAdapter;
 
 public class Main {
 
-    static void main() {
+    /// Hello from **Markdown**!
+    ///
+    /// - I can use *list*
+    /// - I can use `code`
+    ///
+    /// ```java
+    /// IO.println("Hello from Java!");
+    ///```
+    ///
+    /// @throws IllegalStateException if the Universe has ended
+    void main() {
         var userRepo = new InMemoryUserRepositoryAdapter();
         var projectRepo = new InMemoryProjectRepositoryAdapter();
         var milestoneRepo = new InMemoryMilestoneRepositoryAdapter();
