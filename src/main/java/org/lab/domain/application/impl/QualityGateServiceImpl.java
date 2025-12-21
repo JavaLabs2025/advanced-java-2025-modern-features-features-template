@@ -20,6 +20,8 @@ public class QualityGateServiceImpl implements QualityGateService {
             Subtask<Boolean> docsTask = scope.fork(() -> checkDocumentation(ticketId));
             Subtask<Boolean> coverageTask = scope.fork(() -> checkCodeCoverage(ticketId));
 
+            scope.join();
+
             boolean allPassed = testsTask.get() && docsTask.get() && coverageTask.get();
 
             if (allPassed) {
