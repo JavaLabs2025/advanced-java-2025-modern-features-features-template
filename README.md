@@ -1,15 +1,13 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/TvkQWWs6)
 # Features of modern Java
 
 # Цели и задачи л/р:
-На основе индивидуального задания произвести разработку бизнес-логики бэкэнда entriprise-системы.
-
 В ходе реализации необходимо использовать возможности современных версий языка Java:
-* Pattern matching для switch
-* строковые шаблоны))))))))))))))
+* Pattern matching для switch - ProjectService.getRoleDescription()
 * расширенные возможности стандартной библиотеки Java
-* sealed классы и record
-* программирование в функциональном стиле
-* preview как project Valhalla, structured concurrency...
+* sealed классы и record - sealed interface ProjectRole, sealed class ProjectManagementException
+* программирование в функциональном стиле - использование stream api / lambdas
+* preview как project Valhalla, structured concurrency... - Использование structured concurrency в ProjectSummaryService
 * и т.д.
 
 # Обязательное условие:
