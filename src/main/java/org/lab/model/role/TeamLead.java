@@ -1,8 +1,15 @@
 package org.lab.model.role;
 
+import java.util.Set;
 import java.util.UUID;
 
 public record TeamLead(UUID userId, UUID projectId) implements ProjectRole {
+    private static final Set<Permission> PERMISSIONS = Set.of(
+            Permission.CREATE_TICKETS,
+            Permission.EXECUTE_TICKETS,
+            Permission.REVIEW_TICKETS,
+            Permission.CLOSE_BUGS
+    );
     
     @Override
     public String roleName() {
@@ -10,37 +17,7 @@ public record TeamLead(UUID userId, UUID projectId) implements ProjectRole {
     }
     
     @Override
-    public boolean canManageUsers() {
-        return false;
-    }
-    
-    @Override
-    public boolean canCreateTickets() {
-        return true;
-    }
-    
-    @Override
-    public boolean canExecuteTickets() {
-        return true;
-    }
-    
-    @Override
-    public boolean canCreateBugReports() {
-        return false;
-    }
-    
-    @Override
-    public boolean canFixBugs() {
-        return false;
-    }
-    
-    @Override
-    public boolean canTestBugFixes() {
-        return false;
-    }
-    
-    @Override
-    public boolean canManageMilestones() {
-        return false;
+    public boolean hasPermission(Permission permission) {
+        return PERMISSIONS.contains(permission);
     }
 }

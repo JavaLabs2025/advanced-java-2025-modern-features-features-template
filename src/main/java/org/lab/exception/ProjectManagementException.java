@@ -1,5 +1,7 @@
 package org.lab.exception;
 
+import org.lab.model.role.Permission;
+
 public sealed class ProjectManagementException extends RuntimeException permits
         ProjectManagementException.EntityNotFoundException,
         ProjectManagementException.AccessDeniedException,
@@ -30,26 +32,12 @@ public sealed class ProjectManagementException extends RuntimeException permits
     }
 
     public static final class AccessDeniedException extends ProjectManagementException {
-        private final String operation;
-        private final String requiredRole;
-
-        public AccessDeniedException(String operation, String requiredRole) {
-            super("Access denied for operation '%s'. Required role: %s".formatted(operation, requiredRole));
-            this.operation = operation;
-            this.requiredRole = requiredRole;
+        public AccessDeniedException(Permission requiredPermission) {
+            super("Access denied. Required permission: %s".formatted(requiredPermission));
         }
 
         public AccessDeniedException(String message) {
             super(message);
-            this.operation = "";
-            this.requiredRole = "";
-        }
-
-        public String getOperation() {
-            return operation;
-        }
-        public String getRequiredRole() {
-            return requiredRole;
         }
     }
 
