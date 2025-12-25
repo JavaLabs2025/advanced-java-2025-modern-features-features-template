@@ -16,6 +16,13 @@ public record Project(
     Set<UUID> testerIds,
     LocalDateTime createdAt
 ) implements Entity {
+    public static final String ENTITY_NAME = "Project";
+
+    @Override
+    public String entityName() {
+        return ENTITY_NAME;
+    }
+
     public Project {
         Objects.requireNonNull(name, "name must not be null");
         Objects.requireNonNull(managerId, "managerId must not be null");

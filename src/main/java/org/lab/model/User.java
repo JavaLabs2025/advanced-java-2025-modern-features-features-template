@@ -13,6 +13,13 @@ public record User(
         String fullName,
         LocalDateTime registeredAt
 ) implements Entity {
+    public static final String ENTITY_NAME = "User";
+
+    @Override
+    public String entityName() {
+        return ENTITY_NAME;
+    }
+
     public User {
         Objects.requireNonNull(username, "username must not be null");
         Objects.requireNonNull(email, "email must not be null");

@@ -19,6 +19,13 @@ public record Ticket(
         LocalDateTime createdAt,
         UUID createdBy
 ) implements Entity {
+    public static final String ENTITY_NAME = "Ticket";
+
+    @Override
+    public String entityName() {
+        return ENTITY_NAME;
+    }
+
     public Ticket {
         Objects.requireNonNull(title, "title must not be null");
         Objects.requireNonNull(projectId, "projectId must not be null");

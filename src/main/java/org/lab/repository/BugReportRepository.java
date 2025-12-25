@@ -11,18 +11,23 @@ import org.lab.model.status.BugReportStatus;
 
 public class BugReportRepository extends InMemoryRepository<BugReport> {
 
+    @Override
+    protected String getEntityName() {
+        return BugReport.ENTITY_NAME;
+    }
+
     public List<BugReport> findByProjectId(UUID projectId) {
         return findBy(report -> report.projectId().equals(projectId));
     }
 
-    public List<BugReport> findByAssignedTo(UUID developerId) {
+    public List<BugReport> findByAssigneeId(UUID developerId) {
         return findBy(report ->
                 report.assignedTo() != null
                 && report.assignedTo().equals(developerId)
         );
     }
 
-    public List<BugReport> findByReportedBy(UUID userId) {
+    public List<BugReport> findByReporterId(UUID userId) {
         return findBy(report -> report.reportedBy().equals(userId));
     }
 
@@ -33,7 +38,7 @@ public class BugReportRepository extends InMemoryRepository<BugReport> {
         );
     }
 
-    public List<BugReport> findOpenByAssignedTo(UUID developerId) {
+    public List<BugReport> findOpenByAssigneeId(UUID developerId) {
         return findBy(report ->
                 report.assignedTo() != null &&
                 report.assignedTo().equals(developerId) &&
@@ -41,7 +46,7 @@ public class BugReportRepository extends InMemoryRepository<BugReport> {
         );
     }
 
-    public List<BugReport> findNeedingTestingByProjectId(UUID projectId) {
+    public List<BugReport> findReadyForTestingByProjectId(UUID projectId) {
         return findByProjectIdAndStatus(projectId, BugReportStatus.FIXED);
     }
 

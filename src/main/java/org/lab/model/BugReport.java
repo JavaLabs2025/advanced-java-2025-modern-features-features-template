@@ -17,6 +17,13 @@ public record BugReport(
         LocalDateTime createdAt,
         BugSeverity severity
 ) implements Entity {
+    public static final String ENTITY_NAME = "BugReport";
+
+    @Override
+    public String entityName() {
+        return ENTITY_NAME;
+    }
+
     public BugReport {
         Objects.requireNonNull(title, "title must not be null");
         Objects.requireNonNull(projectId, "projectId must not be null");

@@ -15,6 +15,13 @@ public record Milestone(
     LocalDate endDate,
     MilestoneStatus status
 ) implements Entity {
+    public static final String ENTITY_NAME = "Milestone";
+
+    @Override
+    public String entityName() {
+        return ENTITY_NAME;
+    }
+
     public Milestone {
         Objects.requireNonNull(name, "name must not be null");
         Objects.requireNonNull(projectId, "projectId must not be null");
