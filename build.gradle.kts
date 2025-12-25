@@ -1,5 +1,10 @@
 plugins {
     id("java")
+    id("application")
+}
+
+application {
+    mainClass.set("org.lab.Demo")
 }
 
 group = "org.lab"
