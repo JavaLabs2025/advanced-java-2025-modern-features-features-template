@@ -3,11 +3,11 @@
 
 # Цели и задачи л/р:
 В ходе реализации необходимо использовать возможности современных версий языка Java:
-* Pattern matching для switch
+* Pattern matching для switch - ProjectService.getRoleDescription()
 * расширенные возможности стандартной библиотеки Java
-* sealed классы и record
-* программирование в функциональном стиле
-* preview как project Valhalla, structured concurrency...
+* sealed классы и record - sealed interface ProjectRole, sealed class ProjectManagementException
+* программирование в функциональном стиле - использование stream api / lambdas
+* preview как project Valhalla, structured concurrency... - Использование structured concurrency в ProjectSummaryService
 * и т.д.
 
 # Обязательное условие:

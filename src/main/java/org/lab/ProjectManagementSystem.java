@@ -19,12 +19,16 @@ public record ProjectManagementSystem(
         var bugReportRepository = new BugReportRepository();
         
         var userService = new UserService(userRepository);
-        var projectService = new ProjectService(projectRepository, userRepository);
+        var projectService = new ProjectService(projectRepository, userService);
         var milestoneService = new MilestoneService(milestoneRepository, ticketRepository, projectService);
         var ticketService = new TicketService(ticketRepository, milestoneRepository, projectService);
         var bugReportService = new BugReportService(bugReportRepository, projectService);
         var projectSummaryService = new ProjectSummaryService(
-            projectService, ticketRepository, bugReportRepository, milestoneRepository);
+            projectService,
+                ticketRepository,
+                bugReportRepository,
+                milestoneRepository
+        );
         
         return new ProjectManagementSystem(
             userService,
